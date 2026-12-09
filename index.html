@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Meja kerja pribadi: shortcut link dan clipboard kalimat yang bisa ditambah, diubah, dipin, dan dicadangkan.">
+<meta name="description" content="Meja kerja pribadi bertema kaca: shortcut link, clipboard kalimat, kalkulator keliling persegi panjang, dan cadangan ke Google Sheet.">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <title>Meja Kerja</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&display=swap">
@@ -12,13 +12,15 @@
 /* Hallmark · custom · papan tombol: tiap link satu keycap, warna = kategori · motion penuh atas permintaan user */
 /* critique: satu ide (keycap), kontras tinta gelap di atas keycap terang di kedua tema */
 :root{
-  --bg:#dce3ff;--panel:#f4f6ff;--ink:#17153f;--soft:#45436f;--line:#aab6ee;--accent:#3a2fd6;--on-accent:#ffffff;
-  --cap-ink:#17153f;--c0:#ffd84d;--c1:#7ee8c4;--c2:#ff9d8a;--c3:#c9b2ff;--c4:#8fd0ff;--c5:#ffffff;
-  --shade:rgb(23 21 63/.28);--edge-mix:#000;--shine:rgb(255 255 255/.65);--glow:rgb(255 255 255/.75);
+  --bg:#e9eefc;--a1:rgb(125 211 252/.75);--a2:rgb(196 181 253/.75);--a3:rgb(251 207 232/.8);
+  --panel:rgb(255 255 255/.5);--pane:rgb(255 255 255/.78);--field:rgb(255 255 255/.6);--hover:rgb(60 70 140/.09);--rim:rgb(255 255 255/.9);
+  --ink:#0f1830;--soft:#46557a;--line:rgb(70 85 160/.22);--accent:#4338ca;--accent2:#7c3aed;--on-accent:#fff;
+  --cap-ink:#0b1020;--c0:#f59e0b;--c1:#10b981;--c2:#f43f5e;--c3:#8b5cf6;--c4:#0ea5e9;--c5:#64748b;
+  --shade:rgb(30 40 100/.35);--edge-mix:#000;--shine:rgb(255 255 255/.55);--glow:rgb(125 140 255/.22);
   --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121136;--panel:#1f1d52;--ink:#eef0ff;--soft:#b9bbe6;--line:#47449a;--accent:#ffd84d;--on-accent:#17153f;--c5:#e4e6ff;--shade:rgb(0 0 0/.55);--glow:rgb(143 130 255/.22);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#121136;--panel:#1f1d52;--ink:#eef0ff;--soft:#b9bbe6;--line:#47449a;--accent:#ffd84d;--on-accent:#17153f;--c5:#e4e6ff;--shade:rgb(0 0 0/.55);--glow:rgb(143 130 255/.22);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b1a;--a1:rgb(34 211 238/.38);--a2:rgb(139 92 246/.42);--a3:rgb(244 114 182/.3);--panel:rgb(255 255 255/.07);--pane:rgb(16 22 48/.78);--field:rgb(255 255 255/.06);--hover:rgb(255 255 255/.09);--rim:rgb(255 255 255/.18);--ink:#eaf2ff;--soft:#a9b8d9;--line:rgb(255 255 255/.16);--accent:#5eead4;--accent2:#38bdf8;--on-accent:#04201c;--c0:#fbbf24;--c1:#34d399;--c2:#fb7185;--c3:#a78bfa;--c4:#38bdf8;--c5:#cbd5e1;--shade:rgb(0 0 0/.5);--glow:rgb(94 234 212/.12);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070b1a;--a1:rgb(34 211 238/.38);--a2:rgb(139 92 246/.42);--a3:rgb(244 114 182/.3);--panel:rgb(255 255 255/.07);--pane:rgb(16 22 48/.78);--field:rgb(255 255 255/.06);--hover:rgb(255 255 255/.09);--rim:rgb(255 255 255/.18);--ink:#eaf2ff;--soft:#a9b8d9;--line:rgb(255 255 255/.16);--accent:#5eead4;--accent2:#38bdf8;--on-accent:#04201c;--c0:#fbbf24;--c1:#34d399;--c2:#fb7185;--c3:#a78bfa;--c4:#38bdf8;--c5:#cbd5e1;--shade:rgb(0 0 0/.5);--glow:rgb(94 234 212/.12);color-scheme:dark}
 html,body{overflow-x:clip}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);min-height:100vh}
@@ -144,6 +146,62 @@ textarea{min-height:180px;font-size:.85rem;resize:vertical}
 html[data-motion="off"] *,html[data-motion="off"] *::before{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){html:not([data-motion="on"]) *,html:not([data-motion="on"]) *::before{animation:none!important;transition:none!important}}
 @media (max-width:480px){ul.board{grid-template-columns:repeat(2,minmax(0,1fr))}kbd{display:none}}
+
+/* Aurora Glass: kaca buram di atas cahaya aurora, sidebar kiri (dock bawah di ponsel) */
+body::before{content:"";position:fixed;inset:-8%;z-index:-1;pointer-events:none;background:radial-gradient(42% 40% at 10% 6%,var(--a1),transparent 70%),radial-gradient(38% 42% at 90% 12%,var(--a2),transparent 70%),radial-gradient(46% 44% at 62% 100%,var(--a3),transparent 70%);animation:aur 22s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate3d(3%,-2%,0) scale(1.1)}}
+.btn,.switch,.clock span,.compose,.clip,.card,.side,.acts button{background:var(--panel);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 var(--rim),0 12px 30px -16px var(--shade)}
+.side,dialog{background:var(--pane)}
+.btn:hover,.switch:hover{transform:translateY(-2px);background:var(--hover);box-shadow:inset 0 1px 0 var(--rim),0 16px 30px -14px var(--shade)}
+.btn:active,.switch:active{transform:translateY(1px);box-shadow:inset 0 1px 0 var(--rim)}
+.btn[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 24%,transparent)}
+.btn.primary,.btn.primary:hover{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);border-color:transparent}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.copy.done{background:var(--c1);color:var(--cap-ink);border-color:var(--c1)}
+.clock span{border-radius:12px}
+input,select,textarea{background:var(--field);border:1px solid var(--line);border-radius:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+dialog{border:1px solid var(--line);border-radius:24px;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.switch i{background:color-mix(in srgb,var(--ink) 25%,transparent)}
+#pill{background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.key{background:linear-gradient(160deg,color-mix(in srgb,var(--cap) 48%,transparent),color-mix(in srgb,var(--cap) 14%,transparent));color:var(--ink);border:1px solid color-mix(in srgb,var(--cap) 55%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 var(--rim),0 calc(var(--edge) + 6px) 26px -12px color-mix(in srgb,var(--cap) 75%,transparent)}
+.clip{border-radius:20px}
+.clip.pin{box-shadow:inset 0 1px 0 var(--rim),0 0 0 1px var(--c0),0 14px 30px -16px var(--c0)}
+.ctools button:hover{background:var(--hover)}
+.bgkeys i{border:1px solid var(--line);background:linear-gradient(135deg,var(--hover),transparent)}
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh;position:relative;z-index:1}
+.app>.wrap{width:100%;padding-inline:clamp(16px,3vw,40px)}
+.side{position:sticky;top:12px;height:calc(100vh - 24px);height:calc(100dvh - 24px);margin:12px 0 12px 12px;border-radius:28px;padding:18px 14px;display:flex;flex-direction:column;gap:6px}
+.side .brand{margin:6px 8px 22px}.side .brand svg{width:40px;height:40px}
+.menu{display:grid;gap:4px}
+.menu a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:14px;color:var(--soft);text-decoration:none;font-weight:600;transition:background .2s,color .2s}
+.menu a:hover{background:var(--hover);color:var(--ink)}
+.menu a[aria-current]{color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 30%,transparent),color-mix(in srgb,var(--accent2) 16%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent)}
+.side svg:not(.brand svg){width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sidefoot{margin-top:auto;display:grid;gap:8px}
+.sidefoot .btn{display:flex;align-items:center;gap:10px;justify-content:flex-start;padding:6px 14px}
+.vh{font:800 clamp(1.9rem,4.5vw,3rem)/1.05 var(--display);letter-spacing:-.02em;margin:30px 0 6px}
+.vs{color:var(--soft);margin:0 0 22px;max-width:62ch}
+.clips{max-width:780px;padding-top:30px}.cliplist{max-height:none}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.card{border-radius:26px;padding:22px}
+.card h3{font:800 1.25rem var(--display);margin:0 0 4px}.card .vs{margin:0 0 10px;font-size:.92rem}
+.fld{display:grid;grid-template-columns:1fr 104px;gap:10px;margin-top:6px}
+.res{font:800 clamp(2rem,5vw,3.2rem)/1.05 var(--display);background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:4px 0}
+.rv{width:100%;max-height:210px;margin:6px 0 4px;color:var(--soft)}
+.steps{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--soft);font-size:.92rem}
+.steps li{padding:10px 14px;border-radius:14px;background:var(--hover);font-variant-numeric:tabular-nums}.steps b{color:var(--ink)}
+.card code{font-size:.8rem;overflow-wrap:anywhere}
+@media (max-width:1100px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:859px){
+  .app{display:block}
+  .side{position:fixed;inset:auto 10px calc(10px + env(safe-area-inset-bottom,0px)) 10px;height:auto;margin:0;flex-direction:row;align-items:center;padding:8px;border-radius:24px;z-index:20}
+  .side .brand{display:none}.menu{display:flex;flex:1;gap:2px}
+  .menu a{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:4px 2px;font-size:.68rem;text-align:center}
+  .sidefoot{margin:0;display:flex;gap:4px}.sidefoot .btn{width:46px;padding:0;justify-content:center}
+  .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .app>.wrap{padding-bottom:140px}.toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
@@ -151,19 +209,20 @@ html[data-motion="off"] *,html[data-motion="off"] *::before{animation:none!impor
 <div class="bar" aria-hidden="true"></div>
 <div class="bgkeys" aria-hidden="true"></div>
 <div class="spot" aria-hidden="true"></div>
+<div class="app">
+<aside class="side"><div><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="12" width="54" height="49" rx="15" fill="color-mix(in srgb,var(--c0) 62%,var(--edge-mix))"/><rect x="5" y="3" width="54" height="50" rx="15" fill="var(--c0)"/><path d="M19 40V18l13 13 13-13v22" fill="none" stroke="var(--cap-ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Meja Kerja</span></div>
+  <nav class="menu" aria-label="Navigasi"><a href="#link" data-v="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Link</span></a><a href="#clip" data-v="clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1M9 12h6M9 16h4"/></svg><span>Clipboard</span></a><a href="#calc" data-v="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Kalkulator</span></a><a href="#backup" data-v="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5 4.5 4.5 0 0 1 17.5 18zM12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg><span>Cadangan</span></a></nav>
+  <div class="sidefoot">
+    <button class="btn" id="motion" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="lbl"></span></button>
+    <button class="btn" id="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg><span class="lbl">Ganti tema</span></button>
+  </div>
+</aside>
 <div class="wrap">
-  <nav class="top" aria-label="Pengaturan">
-    <span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="12" width="54" height="49" rx="15" fill="color-mix(in srgb,var(--c0) 62%,var(--edge-mix))"/><rect x="5" y="3" width="54" height="50" rx="15" fill="var(--c0)"/><path d="M19 40V18l13 13 13-13v22" fill="none" stroke="var(--cap-ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Meja Kerja</span>
-    <button class="btn" id="motion" type="button"></button>
-    <button class="btn" id="theme" type="button">Ganti tema</button>
-    <button class="btn" id="backup" type="button">Cadangan</button>
-  </nav>
+  <main data-view="link">
   <header>
     <div><h1 id="hello">Meja Kerja</h1><p class="date" id="date"></p></div>
     <div class="clock" id="clock" role="timer" aria-label="Jam sekarang"></div>
   </header>
-  <div class="layout">
-  <main>
     <div class="tools">
       <div class="search"><input id="q" type="search" placeholder="Cari link (tekan /)" aria-label="Cari link" autocomplete="off"></div>
       <button class="btn primary mag" id="add" type="button">Tambah link</button>
@@ -175,7 +234,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before{animation:none!impor
     <div class="empty" id="empty" hidden><div class="ghost"></div><p id="emptyText"></p></div>
     <noscript><p>Aktifkan JavaScript untuk mengatur link. Link dasar: <a href="https://mail.google.com">Gmail</a>, <a href="https://drive.google.com">Drive</a>, <a href="https://github.com">GitHub</a>.</p></noscript>
   </main>
-  <aside class="clips" id="clips" aria-labelledby="cHead">
+  <aside class="clips" data-view="clip" hidden id="clips" aria-labelledby="cHead">
     <div class="chead">
       <h2 id="cHead">Clipboard</h2>
       <button class="switch" id="ccToggle" type="button" role="switch" aria-checked="false"><i aria-hidden="true"></i>Klik Kartu = Copy</button>
@@ -189,8 +248,62 @@ html[data-motion="off"] *,html[data-motion="off"] *::before{animation:none!impor
     <ul class="cliplist" id="clipList"></ul>
     <div class="empty" id="cEmpty" hidden><div class="ghost"></div><p id="cEmptyText"></p></div>
   </aside>
-  </div>
-</div>
+  <section data-view="calc" hidden aria-labelledby="calcH">
+    <h2 class="vh" id="calcH">Keliling persegi panjang</h2>
+    <p class="vs">Diketahui luas dan lebar. Panjang dicari dulu dari luas ÷ lebar, lalu keliling = 2 × (panjang + lebar).</p>
+    <div class="calc">
+      <form class="card" id="calcForm" novalidate>
+        <h3>Data diketahui</h3>
+        <label for="cArea">Luas bidang</label>
+        <div class="fld"><input id="cArea" inputmode="decimal" placeholder="contoh: 150" autocomplete="off"><select id="cUnit" aria-label="Satuan"><option>mm</option><option>cm</option><option selected>m</option><option>km</option></select></div>
+        <label for="cWid">Lebar bidang</label>
+        <input id="cWid" inputmode="decimal" placeholder="contoh: 10" autocomplete="off">
+        <p class="err" id="cErr" role="alert" hidden></p>
+        <div class="row"><button class="btn" type="button" id="cReset">Reset</button><button class="btn primary" type="submit">Hitung keliling</button></div>
+      </form>
+      <div class="card" aria-live="polite">
+        <h3>Hasil</h3>
+        <p class="vs" id="cHint">Isi luas dan lebar, lalu tekan Hitung keliling.</p>
+        <div id="cRes" hidden>
+          <div class="res" id="cPer"></div>
+          <svg class="rv" id="cSvg" viewBox="0 0 300 180" role="img" aria-label="Sketsa persegi panjang"></svg>
+          <ol class="steps" id="cSteps"></ol>
+          <div class="row"><button class="btn" type="button" id="cCopy">Salin hasil</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section data-view="backup" hidden aria-labelledby="bkH">
+    <h2 class="vh" id="bkH">Cadangan</h2>
+    <p class="vs">Simpan link dan kalimat ke Google Sheet, atau pulihkan dari sana.</p>
+    <div class="calc">
+      <div class="card">
+        <h3>Google Sheet</h3>
+        <p class="vs">Sheet ID: <a href="https://docs.google.com/spreadsheets/d/1IF0jARmhGWlrmkER21yar8A7QUM2bcPa9p7yZ6h3H7s/edit" target="_blank" rel="noopener noreferrer"><code>1IF0jARmhGWlrmkER21yar8A7QUM2bcPa9p7yZ6h3H7s</code></a></p>
+        <label for="shUrl">URL Web App Apps Script</label>
+        <input id="shUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+        <label for="shKey">Kunci rahasia</label>
+        <input id="shKey" type="password" autocomplete="off">
+        <p class="err" id="shErr" role="alert" hidden></p>
+        <div class="row"><button class="btn" type="button" id="shGet">Pulihkan dari Sheet</button><button class="btn primary" type="button" id="shPut">Cadangkan ke Sheet</button></div>
+        <p class="vs" id="shStat" role="status" style="margin:14px 0 0"></p>
+      </div>
+      <div class="card">
+        <h3>Pasang sekali saja</h3>
+        <ol class="steps">
+          <li>Buka Google Sheet di atas, lalu <b>Ekstensi › Apps Script</b>.</li>
+          <li>Tempel isi file <b>Code.gs</b>. Ganti <b>GANTI-KUNCI</b> dengan kata sandi bebas, lalu simpan.</li>
+          <li><b>Deploy › Deployment baru › Aplikasi web</b>. Jalankan sebagai <b>Saya</b>, akses <b>Siapa saja</b>. Setujui izin.</li>
+          <li>Salin URL berakhiran <b>/exec</b> dan kunci tadi ke form di samping.</li>
+          <li>Tekan <b>Cadangkan ke Sheet</b>. Tab Links, Clipboard, dan Log dibuat otomatis.</li>
+        </ol>
+        <h3 style="margin-top:20px">Cadangan manual</h3>
+        <p class="vs">Salin atau unduh sebagai JSON, atau pulihkan dari file.</p>
+        <button class="btn" id="backup" type="button">Buka cadangan JSON</button>
+      </div>
+    </div>
+  </section>
+</div></div>
 
 <dialog id="form" aria-labelledby="formTitle">
   <form novalidate>
@@ -265,7 +378,7 @@ const clipNodes=new Map(),openClips=new Set();
 /* motion */
 const savedMotion=store.get(KEY+'-motion');
 let motion=savedMotion?savedMotion==='on':!matchMedia('(prefers-reduced-motion: reduce)').matches;
-function setMotion(on){motion=on;root.dataset.motion=on?'on':'off';$('#motion').textContent=on?'Matikan motion':'Nyalakan motion'}
+function setMotion(on){motion=on;root.dataset.motion=on?'on':'off';$('#motion .lbl').textContent=on?'Matikan motion':'Nyalakan motion'}
 const anim=(el,frames,opt)=>motion?el.animate(frames,opt):null;
 const spring='cubic-bezier(.3,1.7,.5,1)';
 
@@ -387,9 +500,9 @@ $('#q').oninput=e=>{query=e.target.value;render()};
 $('#q').onkeydown=e=>{if(e.key==='Enter')$('#board a')?.click()};
 addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||e.target.matches('input,textarea'))return;
-  if(e.key==='/'){e.preventDefault();$('#q').focus()}
-  else if(e.key==='n'||e.key==='N'){e.preventDefault();$('#cText').focus()}
-  else if(/^[1-9]$/.test(e.key)&&!$('main').classList.contains('editing')){const a=$('#board').children[e.key-1]?.firstElementChild;if(a){a.classList.add('pressed');setTimeout(()=>a.classList.remove('pressed'),180);a.click()}}
+  if(e.key==='/'){e.preventDefault();location.hash='link';go('link');$('#q').focus()}
+  else if(e.key==='n'||e.key==='N'){e.preventDefault();location.hash='clip';go('clip');$('#cText').focus()}
+  else if(/^[1-9]$/.test(e.key)&&!$('main').hidden&&!$('main').classList.contains('editing')){const a=$('#board').children[e.key-1]?.firstElementChild;if(a){a.classList.add('pressed');setTimeout(()=>a.classList.remove('pressed'),180);a.click()}}
 });
 
 $('#backup').onclick=()=>{$('#bkText').value=JSON.stringify({version:2,links,clips},null,2);$('#bkErr').hidden=true;show($('#bk'))};
@@ -556,7 +669,61 @@ addEventListener('pointermove',e=>{
   b.style.translate=Math.hypot(dx,dy)<110?`${dx*.18}px ${dy*.25}px`:'0 0';
 });
 
-setMotion(motion);setClickCopy(clickCopy);updateCount();tick();setInterval(tick,1000);render(true);renderClips(true);
+/* navigasi sidebar */
+const VIEWS=['link','clip','calc','backup'];
+function go(v){if(!VIEWS.includes(v))v='link';
+  document.querySelectorAll('[data-view]').forEach(x=>x.hidden=x.dataset.view!==v);
+  document.querySelectorAll('.menu a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(v==='link')render();if(v==='clip')renderClips();scrollTo(0,0)}
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+/* kalkulator: luas + lebar -> panjang -> keliling */
+const num=t=>{t=t.trim().replace(',','.');return /^(\d+\.?\d*|\.\d+)$/.test(t)?+t:NaN};
+const fmt=n=>n.toLocaleString('id-ID',{maximumFractionDigits:6});
+$('#cReset').onclick=()=>{$('#cArea').value=$('#cWid').value='';$('#cErr').hidden=$('#cRes').hidden=true;$('#cHint').hidden=false};
+$('#calcForm').onsubmit=e=>{
+  e.preventDefault();const A=num($('#cArea').value),W=num($('#cWid').value),u=$('#cUnit').value,P=A/W,K=2*(P+W);
+  const bad=!(A>0)?'Luas harus angka lebih dari 0.':!(W>0)?'Lebar harus angka lebih dari 0.':!(isFinite(K)&&K>0)?'Angka terlalu besar atau terlalu kecil.':'';
+  $('#cErr').hidden=!bad;if(bad){$('#cErr').textContent=bad;shake($('#calcForm'));return}
+  $('#cPer').textContent=`${fmt(K)} ${u}`;
+  $('#cSteps').innerHTML=`<li>Panjang = luas ÷ lebar<br><b>${fmt(A)} ÷ ${fmt(W)} = ${fmt(P)} ${u}</b></li><li>Keliling = 2 × (panjang + lebar)<br><b>2 × (${fmt(P)} + ${fmt(W)}) = ${fmt(K)} ${u}</b></li>`;
+  const k=Math.min(220/P,130/W),w=Math.max(18,P*k),h=Math.max(18,W*k),x=150-w/2,y=78-h/2;
+  $('#cSvg').innerHTML=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" style="fill:color-mix(in srgb,var(--accent) 22%,transparent);stroke:var(--accent);stroke-width:2"/><text x="150" y="${y+h+24}" text-anchor="middle" fill="currentColor" font-size="13">p = ${fmt(P)} ${u} · l = ${fmt(W)} ${u}</text>`;
+  $('#cRes').hidden=false;$('#cHint').hidden=true;
+  $('#cCopy').onclick=async()=>toast(await copyText(`Persegi panjang: luas ${fmt(A)} ${u}², lebar ${fmt(W)} ${u}, panjang ${fmt(P)} ${u}, keliling ${fmt(K)} ${u}`)?'Hasil disalin':'Gagal menyalin');
+  anim($('#cRes'),[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,easing:spring});
+};
+
+/* cadangan Google Sheet lewat Apps Script Web App (lihat Code.gs) */
+const SK=KEY+'-sheet',cfg=()=>({url:$('#shUrl').value.trim(),key:$('#shKey').value.trim()});
+let lastBk='';
+try{const c=JSON.parse(store.get(SK)||'{}');$('#shUrl').value=c.url||'';$('#shKey').value=c.key||'';lastBk=c.last||''}catch{}
+$('#shStat').textContent=lastBk?`Cadangan terakhir: ${lastBk}`:'Belum pernah dicadangkan dari browser ini.';
+async function shRun(post){
+  const {url,key}=cfg(),stat=$('#shStat'),err=$('#shErr');err.hidden=true;
+  try{
+    if(!/^https:\/\/script\.google(usercontent)?\.com\/\S+$/.test(url))throw new Error('Tempel URL Web App yang berakhiran /exec.');
+    if(!key)throw new Error('Isi kunci rahasia.');
+    ['#shPut','#shGet'].forEach(i=>$(i).disabled=true);stat.textContent=post?'Mengirim ke Google Sheet…':'Mengambil dari Google Sheet…';
+    const r=await fetch(post?url:url+(url.includes('?')?'&':'?')+'key='+encodeURIComponent(key),post?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key,links,clips})}:{});
+    const j=await r.json();if(!j.ok)throw new Error(j.error||'Sheet menolak permintaan.');
+    if(post){lastBk=new Date().toLocaleString('id-ID');toast(`${j.links} link & ${j.clips} kalimat tercadangkan`)}
+    else{
+      let next;try{next=parseBackup(JSON.stringify({links:j.links,clips:j.clips}))}catch{throw new Error('Isi sheet tidak sesuai format. Cadangkan ulang dari halaman ini.')}
+      if(!next.links.length&&!next.clips.length)throw new Error('Sheet masih kosong. Tidak ada yang dipulihkan.');
+      const oldL=links,oldC=clips;links=next.links;clips=next.clips;editClip=null;save();saveClips();render();renderClips();
+      toast(`${next.links.length} link & ${next.clips.length} kalimat dipulihkan`,()=>{links=oldL;clips=oldC;save();saveClips();render();renderClips()});
+    }
+    store.set(SK,JSON.stringify({url,key,last:lastBk}));
+    stat.textContent=post?`Cadangan terakhir: ${lastBk}`:'Dipulihkan dari Google Sheet.';
+  }catch(x){
+    stat.textContent='';err.textContent=x instanceof TypeError?'Tidak bisa menghubungi Apps Script. Periksa URL, koneksi, dan akses "Siapa saja".':x instanceof SyntaxError?'Respons bukan JSON. Pastikan URL /exec dan akses "Siapa saja".':x.message;err.hidden=false;
+  }
+  ['#shPut','#shGet'].forEach(i=>$(i).disabled=false);
+}
+$('#shPut').onclick=()=>shRun(true);$('#shGet').onclick=()=>shRun(false);
+
+setMotion(motion);setClickCopy(clickCopy);updateCount();tick();setInterval(tick,1000);render(true);renderClips(true);go(location.hash.slice(1));
 document.fonts?.ready.then(()=>render());
 })();
 </script>
