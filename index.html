@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Meja kerja pribadi bertema kaca: shortcut link, clipboard kalimat, kalkulator keliling persegi panjang, dan cadangan ke Google Sheet.">
+<meta name="description" content="Meja kerja pribadi bertema kaca: shortcut link, clipboard kalimat, kalkulator keliling persegi panjang, kalkulator pendapatan, dan cadangan ke Google Sheet.">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <title>Meja Kerja</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&display=swap">
@@ -192,8 +192,29 @@ dialog{border:1px solid var(--line);border-radius:24px;-webkit-backdrop-filter:b
 .steps{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--soft);font-size:.92rem}
 .steps li{padding:10px 14px;border-radius:14px;background:var(--hover);font-variant-numeric:tabular-nums}.steps b{color:var(--ink)}
 .card code{font-size:.8rem;overflow-wrap:anywhere}
+.menu a{position:relative}.menu a[aria-current] svg{transform:translateY(-1px) scale(1.12);color:var(--accent)}.menu a svg{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.inc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.irow{padding:16px 0 0;margin-top:16px;border-top:1px solid var(--line)}
+.ihead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.ihead small{display:block;color:var(--soft);font-weight:400;font-size:.8rem}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:var(--hover)}
+.seg button{border:0;background:none;color:var(--soft);font:600 .8rem var(--body);padding:6px 12px;border-radius:9px;cursor:pointer;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--pane);color:var(--ink);box-shadow:0 3px 10px -4px var(--shade)}
+.rp{position:relative;margin-top:10px}.rp::before{content:"Rp";position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--soft);font-weight:700;pointer-events:none}
+.rp input{width:100%;box-sizing:border-box;padding-left:46px;font-weight:700;font-variant-numeric:tabular-nums}
+.fix{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--hover);font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.fix b{color:var(--ink)}.fix span{color:var(--soft);font-size:.86rem}
+.alloc{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--hover);margin:14px 0 12px}.alloc i{transition:flex-grow .5s cubic-bezier(.3,1.3,.5,1);min-width:0}
+.k0{background:var(--c4)}.k1{background:var(--c1)}.k2{background:var(--c2)}.k3{background:var(--c3)}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.legend li{display:grid;grid-template-columns:10px 1fr auto auto;gap:10px;align-items:center}.legend i{width:10px;height:10px;border-radius:3px}.legend em{font-style:normal;color:var(--soft);font-size:.8rem;min-width:3.2em;text-align:right}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.split div{padding:16px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%)}
+.split span{display:block;color:var(--soft);font-size:.82rem;font-weight:600}.split b{display:block;font:800 clamp(1.05rem,2.6vw,1.45rem)/1.2 var(--display);margin-top:4px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.warn{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--c2) 16%,transparent);color:var(--ink);font-size:.88rem}
+@media (max-width:1100px){.inc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.split{grid-template-columns:1fr}}
 @media (max-width:1100px){.calc{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:859px){
+@media all{
   .app{display:block}
   .side{position:fixed;inset:auto 10px calc(10px + env(safe-area-inset-bottom,0px)) 10px;height:auto;margin:0;flex-direction:row;align-items:center;padding:8px;border-radius:24px;z-index:20}
   .side .brand{display:none}.menu{display:flex;flex:1;gap:2px}
@@ -202,6 +223,7 @@ dialog{border:1px solid var(--line);border-radius:24px;-webkit-backdrop-filter:b
   .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .app>.wrap{padding-bottom:140px}.toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 }
+@media (min-width:860px){.side{left:50%;right:auto;translate:-50% 0;width:min(720px,calc(100% - 48px));bottom:calc(18px + env(safe-area-inset-bottom,0px));border-radius:26px}.menu a{font-size:.74rem}}
 </style>
 </head>
 <body>
@@ -211,7 +233,7 @@ dialog{border:1px solid var(--line);border-radius:24px;-webkit-backdrop-filter:b
 <div class="spot" aria-hidden="true"></div>
 <div class="app">
 <aside class="side"><div><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="12" width="54" height="49" rx="15" fill="color-mix(in srgb,var(--c0) 62%,var(--edge-mix))"/><rect x="5" y="3" width="54" height="50" rx="15" fill="var(--c0)"/><path d="M19 40V18l13 13 13-13v22" fill="none" stroke="var(--cap-ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Meja Kerja</span></div>
-  <nav class="menu" aria-label="Navigasi"><a href="#link" data-v="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Link</span></a><a href="#clip" data-v="clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1M9 12h6M9 16h4"/></svg><span>Clipboard</span></a><a href="#calc" data-v="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Kalkulator</span></a><a href="#backup" data-v="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5 4.5 4.5 0 0 1 17.5 18zM12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg><span>Cadangan</span></a></nav>
+  <nav class="menu" aria-label="Navigasi"><a href="#link" data-v="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Link</span></a><a href="#clip" data-v="clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1M9 12h6M9 16h4"/></svg><span>Clipboard</span></a><a href="#calc" data-v="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Kalkulator</span></a><a href="#income" data-v="income"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h11v4M4 7v11a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2zM16 14.5h.01"/></svg><span>Pendapatan</span></a><a href="#backup" data-v="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5 4.5 4.5 0 0 1 17.5 18zM12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg><span>Cadangan</span></a></nav>
   <div class="sidefoot">
     <button class="btn" id="motion" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="lbl"></span></button>
     <button class="btn" id="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg><span class="lbl">Ganti tema</span></button>
@@ -270,6 +292,37 @@ dialog{border:1px solid var(--line);border-radius:24px;-webkit-backdrop-filter:b
           <ol class="steps" id="cSteps"></ol>
           <div class="row"><button class="btn" type="button" id="cCopy">Salin hasil</button></div>
         </div>
+      </div>
+    </div>
+  </section>
+  <section data-view="income" hidden aria-labelledby="incH">
+    <h2 class="vh" id="incH">Kalkulator pendapatan</h2>
+    <p class="vs">Total dikurangi operasional dan tabungan jadi pendapatan bersih, lalu dibagi istri 60% dan suami 40%. Angka dihitung saat diketik.</p>
+    <div class="inc">
+      <form class="card" id="incForm" novalidate>
+        <h3>Rincian</h3>
+        <label class="ihead" for="iTot">Total pendapatan</label>
+        <div class="rp"><input id="iTot" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+        <div class="irow">
+          <div class="ihead"><span>Operasional<small id="iOpsSub"></small></span><div class="seg" data-k="opsMode" role="group" aria-label="Mode operasional"><button type="button" data-m="baku">Baku</button><button type="button" data-m="flex">Fleksibel</button></div></div>
+          <div class="fix" id="iOpsFix"><span>Nominal tetap</span><b>Rp 16.500.000</b></div>
+          <div class="rp" id="iOpsBox"><input id="iOps" inputmode="numeric" placeholder="0" aria-label="Operasional" autocomplete="off"></div>
+        </div>
+        <div class="irow">
+          <div class="ihead"><span>Tabungan<small id="iTabSub"></small></span><div class="seg" data-k="tabMode" role="group" aria-label="Mode tabungan"><button type="button" data-m="auto">60% sisa</button><button type="button" data-m="flex">Fleksibel</button></div></div>
+          <div class="fix" id="iTabFix"><span id="iTabNote"></span><b id="iTabAuto"></b></div>
+          <div class="rp" id="iTabBox"><input id="iTab" inputmode="numeric" placeholder="0" aria-label="Tabungan" autocomplete="off"></div>
+        </div>
+        <div class="row" style="margin-top:18px"><button class="btn" type="button" id="iReset">Reset</button><button class="btn primary" type="button" id="iCopy">Salin ringkasan</button></div>
+      </form>
+      <div class="card" aria-live="polite">
+        <h3>Pendapatan bersih</h3>
+        <div class="res" id="iNet">Rp 0</div>
+        <div class="alloc" aria-hidden="true"><i class="k0"></i><i class="k1"></i><i class="k2"></i><i class="k3"></i></div>
+        <ul class="legend" id="iLeg"></ul>
+        <p class="warn" id="iWarn" hidden></p>
+        <div class="split"><div style="--c:var(--c2)"><span>Istri · 60%</span><b id="iW">Rp 0</b></div><div style="--c:var(--c3)"><span>Suami · 40%</span><b id="iH">Rp 0</b></div></div>
+        <ol class="steps" id="iSteps"></ol>
       </div>
     </div>
   </section>
@@ -670,12 +723,41 @@ addEventListener('pointermove',e=>{
 });
 
 /* navigasi sidebar */
-const VIEWS=['link','clip','calc','backup'];
+const VIEWS=['link','clip','calc','income','backup'];
 function go(v){if(!VIEWS.includes(v))v='link';
   document.querySelectorAll('[data-view]').forEach(x=>x.hidden=x.dataset.view!==v);
   document.querySelectorAll('.menu a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(v==='link')render();if(v==='clip')renderClips();scrollTo(0,0)}
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+/* kalkulator pendapatan: total - operasional - tabungan = bersih; istri 60%, suami 40%. Disimpan di key terpisah, data lama tidak disentuh */
+const IKEY=KEY+'-income',OPS=16500000,toN=v=>+String(v).replace(/\D/g,'').slice(0,15)||0;
+const rp=n=>(n<0?'−':'')+'Rp '+Math.abs(Math.round(n)).toLocaleString('id-ID');
+let inc={opsMode:'baku',tabMode:'auto'};try{Object.assign(inc,JSON.parse(store.get(IKEY)||'{}'))}catch{}
+['iTot','iOps','iTab'].forEach(k=>{const el=$('#'+k);if(inc[k])el.value=(+inc[k]).toLocaleString('id-ID');
+  el.addEventListener('input',()=>{const n=toN(el.value);el.value=n?n.toLocaleString('id-ID'):'';calcInc()})});
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;inc[g.dataset.k]=b.dataset.m;calcInc();
+  const f=$(g.dataset.k==='opsMode'?'#iOps':'#iTab');if(b.dataset.m==='flex')f.focus()}));
+function calcInc(){
+  const T=toN($('#iTot').value),fo=inc.opsMode==='flex',ft=inc.tabMode==='flex',O=fo?toN($('#iOps').value):OPS,S=T-O,B=ft?toN($('#iTab').value):Math.max(0,S)*.6,N=T-O-B,W=N*.6,H=N*.4;
+  document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===inc[g.dataset.k])));
+  $('#iOpsFix').hidden=fo;$('#iOpsBox').hidden=!fo;$('#iTabFix').hidden=ft;$('#iTabBox').hidden=!ft;
+  $('#iOpsSub').textContent=fo?'Isi sesuai kebutuhan bulan ini':'Nominal baku';$('#iTabSub').textContent=ft?'Isi sesuai keinginan':'60% dari total − operasional';
+  $('#iTabNote').textContent=`60% × ${rp(Math.max(0,S))}`;$('#iTabAuto').textContent=rp(B);
+  $('#iNet').textContent=rp(N);$('#iW').textContent=rp(W);$('#iH').textContent=rp(H);
+  const parts=[['Operasional',O],['Tabungan',B],['Istri',Math.max(0,W)],['Suami',Math.max(0,H)]],sum=parts.reduce((a,p)=>a+p[1],0)||1;
+  document.querySelectorAll('.alloc i').forEach((i,k)=>i.style.flexGrow=T?parts[k][1]/sum:0);
+  $('#iLeg').innerHTML=parts.map(([n,v],k)=>`<li><i class="k${k}"></i><span>${n}</span><b>${rp(v)}</b><em>${T?Math.round(v/T*100):0}%</em></li>`).join('');
+  const w=!T?'':S<0?'Operasional lebih besar dari total pendapatan.':N<0?'Tabungan lebih besar dari sisa setelah operasional.':'';
+  $('#iWarn').hidden=!w;$('#iWarn').textContent=w;
+  $('#iSteps').innerHTML=T?`<li>Sisa = total − operasional<br><b>${rp(T)} − ${rp(O)} = ${rp(S)}</b></li><li>Bersih = sisa − tabungan<br><b>${rp(S)} − ${rp(B)} = ${rp(N)}</b></li>`:'';
+  store.set(IKEY,JSON.stringify({...inc,iTot:T,iOps:toN($('#iOps').value),iTab:toN($('#iTab').value)}));
+  return {T,O,B,N,W,H};
+}
+$('#iReset').onclick=()=>{['#iTot','#iOps','#iTab'].forEach(i=>$(i).value='');inc.opsMode='baku';inc.tabMode='auto';calcInc();$('#iTot').focus()};
+$('#iCopy').onclick=async()=>{const r=calcInc();if(!r.T){shake($('#incForm'));return toast('Isi total pendapatan dulu')}
+  toast(await copyText(`Total pendapatan: ${rp(r.T)}\nOperasional: ${rp(r.O)}\nTabungan: ${rp(r.B)}\nPendapatan bersih: ${rp(r.N)}\nIstri (60%): ${rp(r.W)}\nSuami (40%): ${rp(r.H)}`)?'Ringkasan disalin':'Gagal menyalin')};
+calcInc();
 
 /* kalkulator: luas + lebar -> panjang -> keliling */
 const num=t=>{t=t.trim().replace(',','.');return /^(\d+\.?\d*|\.\d+)$/.test(t)?+t:NaN};
